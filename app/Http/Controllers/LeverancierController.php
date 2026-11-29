@@ -4,30 +4,32 @@ namespace App\Http\Controllers;
 
 use App\Models\Leverancier;
 use App\Models\Product;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\Log;
 
 class LeverancierController extends Controller
 {
     /**
      * BE-opdracht 02: Overzicht leveranciers gesorteerd op aantal verschillende producten DESC.
      */
-    public function index()
+    public function index(Request $request)
     {
         return view('leverancier.index', [
-            'leveranciers' => Leverancier::getOverzicht(),
+            'leveranciers' => $this->paginateArray(Leverancier::getOverzicht(), $request),
         ]);
     }
 
     /**
      * BE-opdracht 02: Geleverde producten per leverancier.
      */
-    public function showProducten(int $leverancierId)
+    public function showProducten(Request $request, int $leverancierId)
     {
         $leverancier = Leverancier::getById($leverancierId);
         abort_if(! $leverancier, 404);
 
-        $producten = Leverancier::getGeleverdeProducten($leverancierId);
+        $producten = $this->paginateArray(Leverancier::getGeleverdeProducten($leverancierId), $request);
 
         return view('leverancier.producten', [
             'leverancier' => $leverancier,
@@ -86,10 +88,10 @@ class LeverancierController extends Controller
     {
         $perPage = 4;
         $page = max((int) $request->input('page', 1), 1);
-        $offset = ($page - 1) * $perPage;
-
-        $leveranciersData = Leverancier::getOverzichtPaginering($offset, $perPage);
         $total = Leverancier::getCount();
+        $page = min($page, max((int) ceil($total / $perPage), 1));
+        $offset = ($page - 1) * $perPage;
+        $leveranciersData = Leverancier::getOverzichtPaginering($offset, $perPage);
 
         $leveranciers = new LengthAwarePaginator(
             $leveranciersData,
@@ -127,7 +129,8 @@ class LeverancierController extends Controller
 
         return view('leverancier.wijzigen-form', [
             'leverancier' => $leverancier,
-            'successMelding' => null,
+            'successMelding' => session('successMelding'),
+            'errorMelding' => session('errorMelding'),
         ]);
     }
 
@@ -136,7 +139,7 @@ class LeverancierController extends Controller
      */
     public function update(Request $request, int $leverancierId)
     {
-        $request->validate([
+        $validated = $request->validate([
             'naam' => ['required', 'string', 'max:100'],
             'contactpersoon' => ['required', 'string', 'max:100'],
             'leveranciernummer' => ['required', 'string', 'max:20'],
@@ -150,23 +153,36 @@ class LeverancierController extends Controller
         $leverancier = Leverancier::getDetailsEnAdres($leverancierId);
         abort_if(! $leverancier, 404);
 
-        Leverancier::updateEnContact(
-            $leverancierId,
-            $request->input('naam'),
-            $request->input('contactpersoon'),
-            $request->input('leveranciernummer'),
-            $request->input('mobiel'),
-            $request->input('straatnaam'),
-            (int) $request->input('huisnummer'),
-            $request->input('postcode'),
-            $request->input('stad')
-        );
+        try {
+            Leverancier::updateEnContact(
+                $leverancierId,
+                $validated['naam'],
+                $validated['contactpersoon'],
+                $validated['leveranciernummer'],
+                $validated['mobiel'],
+                $validated['straatnaam'],
+                (int) $validated['huisnummer'],
+                $validated['postcode'],
+                $validated['stad']
+            );
+        } catch (QueryException $exception) {
+            Log::error('Leverancier update failed due to a database error.', [
+                'leverancier_id' => $leverancierId,
+                'exception' => $exception,
+            ]);
+
+            return redirect()
+                ->route('leverancier.edit', $leverancierId)
+                ->withInput($validated)
+                ->with('errorMelding', 'Door een technische storing is het niet mogelijk de wijziging door te voeren. Probeer het op een later moment nog eens');
+        }
 
         $bijgewerkteLeverancier = Leverancier::getDetailsEnAdres($leverancierId);
 
         return view('leverancier.wijzigen-form', [
             'leverancier' => $bijgewerkteLeverancier,
             'successMelding' => 'De wijzigingen zijn doorgevoerd',
+            'errorMelding' => null,
         ]);
     }
 }

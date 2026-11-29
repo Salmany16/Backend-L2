@@ -51,14 +51,14 @@
                 </table>
 
                 <div class="flex justify-between items-center max-w-2xl mt-6">
-                    <a href="{{ route('leverancier.edit', $leverancier->LeverancierId) }}" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-6 rounded">
+                    <a href="{{ route('leverancier.edit', $leverancier->LeverancierId) }}" class="inline-block border border-gray-500 bg-white hover:bg-gray-100 text-gray-800 py-2 px-6">
                         Wijzig
                     </a>
                     <div class="flex gap-3">
-                        <a href="{{ route('leverancier.wijzigen.index') }}" class="inline-block bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-2 px-4 rounded">
+                        <a href="{{ route('leverancier.wijzigen.index') }}" class="inline-block border border-gray-500 bg-white hover:bg-gray-100 text-gray-800 py-2 px-4">
                             Terug
                         </a>
-                        <a href="{{ route('dashboard') }}" class="inline-block bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-2 px-4 rounded">
+                        <a href="{{ route('dashboard') }}" class="inline-block border border-gray-500 bg-white hover:bg-gray-100 text-gray-800 py-2 px-4">
                             Home
                         </a>
                     </div>

@@ -31,7 +31,12 @@ class LeverancierTest extends TestCase
         $response->assertSee('Venco');
         $response->assertSee('Astra Sweets');
         $response->assertSee('Haribo');
-        $response->assertSee('Quality Street');
+        $this->assertCount(4, $response->viewData('leveranciers'));
+        $response->assertSee('Pagina 1 van 2');
+
+        $secondPage = $this->actingAs($user)->get(route('leverancier.index', ['page' => 2]));
+        $secondPage->assertSee('Quality Street');
+        $this->assertCount(2, $secondPage->viewData('leveranciers'));
     }
 
     /**
@@ -48,6 +53,7 @@ class LeverancierTest extends TestCase
         $response->assertSee('Geleverde producten');
         $response->assertSee('Venco');
         $response->assertSee('Mintnopjes');
+        $this->assertCount(3, $response->viewData('producten'));
     }
 
     /**

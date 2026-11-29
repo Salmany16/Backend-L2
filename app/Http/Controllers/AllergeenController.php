@@ -4,15 +4,16 @@ namespace App\Http\Controllers;
 
 use App\Models\Allergeen;
 use App\Models\Product;
+use Illuminate\Http\Request;
 
 class AllergeenController extends Controller
 {
-    public function show(int $productId)
+    public function show(Request $request, int $productId)
     {
         $product = Product::getById($productId);
         abort_if(! $product, 404);
 
-        $allergenen = Allergeen::getAllergenenVoorProduct($productId);
+        $allergenen = $this->paginateArray(Allergeen::getAllergenenVoorProduct($productId), $request);
         $heeftAllergenen = count($allergenen) > 0;
 
         return view('allergeen.show', [

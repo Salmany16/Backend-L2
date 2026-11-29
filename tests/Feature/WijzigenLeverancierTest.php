@@ -38,8 +38,13 @@ class WijzigenLeverancierTest extends TestCase
         $response = $this->actingAs($this->manager)->get(route('dashboard'));
 
         $response->assertStatus(200);
+        $response->assertSee('Overzicht Magazijn Jamin');
+        $response->assertSee(route('magazijn.index'));
+        $response->assertSee('Overzicht Leveranciers');
+        $response->assertSee(route('leverancier.index'));
         $response->assertSee('Wijzigen Leveranciers');
         $response->assertSee(route('leverancier.wijzigen.index'));
+        $this->assertSame(3, substr_count($response->getContent(), 'bg-blue-600 hover:bg-blue-700'));
     }
 
     /**
@@ -55,6 +60,7 @@ class WijzigenLeverancierTest extends TestCase
         $response->assertSee('Venco');
         $response->assertSee('✏️');
         $response->assertSee('Pagina 1 van 2');
+        $this->assertCount(4, $response->viewData('leveranciers'));
     }
 
     /**
@@ -84,6 +90,7 @@ class WijzigenLeverancierTest extends TestCase
         $formResponse = $this->actingAs($this->manager)->get(route('leverancier.edit', $astraSweetsId));
         $formResponse->assertStatus(200);
         $formResponse->assertSee('Wijzig Leveranciergegevens');
+        $formResponse->assertSee('sm:grid-cols-[12rem_minmax(0,1fr)]', false);
 
         // 2. Wijzig Mobiel in 06-39398825 en Straatnaam in Den Dolderlaan
         $postData = [
@@ -102,6 +109,7 @@ class WijzigenLeverancierTest extends TestCase
         // 3. Verwachte melding en redirect na 3 seconden
         $updateResponse->assertStatus(200);
         $updateResponse->assertSee('De wijzigingen zijn doorgevoerd');
+        $updateResponse->assertSee('content="3; url='.route('leverancier.details', $astraSweetsId).'"', false);
 
         // 4. Controleer via Stored Procedure dat de gegevens daadwerkelijk zijn bijgewerkt in de database
         $bijgewerkt = Leverancier::getDetailsEnAdres($astraSweetsId);
@@ -110,13 +118,54 @@ class WijzigenLeverancierTest extends TestCase
     }
 
     /**
-     * User Story 01 - Scenario 02: Validatie foutmelding bij ontbrekende verplichte velden.
+     * User Story 01 - Scenario 02: Een mobiel nummer dat Astra Sweets al gebruikt, wordt geweigerd.
      */
-    public function test_scenario_02_validatie_faalt_bij_lege_velden(): void
+    public function test_scenario_02_de_bron_mobile_conflict_shows_technical_error_and_keeps_data_unchanged(): void
     {
         $astraSweetsId = 2;
+        $deBronId = 5;
+        $astra = Leverancier::getDetailsEnAdres($astraSweetsId);
+        $deBronBefore = Leverancier::getDetailsEnAdres($deBronId);
+
+        Leverancier::updateEnContact(
+            $astraSweetsId,
+            $astra->Naam,
+            $astra->ContactPersoon,
+            $astra->LeverancierNummer,
+            '06-39398825',
+            $astra->Straatnaam,
+            (int) $astra->Huisnummer,
+            $astra->Postcode,
+            $astra->Stad
+        );
 
         $postData = [
+            'naam' => $deBronBefore->Naam,
+            'contactpersoon' => $deBronBefore->ContactPersoon,
+            'leveranciernummer' => $deBronBefore->LeverancierNummer,
+            'mobiel' => '06-39398825',
+            'straatnaam' => $deBronBefore->Straatnaam,
+            'huisnummer' => $deBronBefore->Huisnummer,
+            'postcode' => $deBronBefore->Postcode,
+            'stad' => $deBronBefore->Stad,
+        ];
+
+        $response = $this->actingAs($this->manager)->post(route('leverancier.update', $deBronId), $postData);
+
+        $response->assertRedirect(route('leverancier.edit', $deBronId));
+
+        $formResponse = $this->get(route('leverancier.edit', $deBronId));
+        $formResponse->assertSee('Door een technische storing is het niet mogelijk de wijziging door te voeren. Probeer het op een later moment nog eens');
+        $formResponse->assertSee('content="3; url='.route('leverancier.details', $deBronId).'"', false);
+
+        $deBronAfter = Leverancier::getDetailsEnAdres($deBronId);
+        $this->assertSame($deBronBefore->Mobiel, $deBronAfter->Mobiel);
+        $this->assertSame($deBronBefore->Straatnaam, $deBronAfter->Straatnaam);
+    }
+
+    public function test_update_validation_errors_are_shown_for_missing_required_fields(): void
+    {
+        $response = $this->actingAs($this->manager)->post(route('leverancier.update', 2), [
             'naam' => '',
             'contactpersoon' => '',
             'leveranciernummer' => 'L1029284315',
@@ -125,9 +174,7 @@ class WijzigenLeverancierTest extends TestCase
             'huisnummer' => 'geen_getal',
             'postcode' => '',
             'stad' => '',
-        ];
-
-        $response = $this->actingAs($this->manager)->post(route('leverancier.update', $astraSweetsId), $postData);
+        ]);
 
         $response->assertSessionHasErrors(['naam', 'contactpersoon', 'mobiel', 'straatnaam', 'huisnummer', 'postcode', 'stad']);
     }

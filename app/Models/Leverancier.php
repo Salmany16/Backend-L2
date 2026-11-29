@@ -88,7 +88,7 @@ class Leverancier extends Model
         string $postcode,
         string $stad
     ): void {
-        DB::statement('CALL sp_UpdateLeverancierEnContact(?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+        DB::transaction(function () use (
             $leverancierId,
             $naam,
             $contactPersoon,
@@ -97,7 +97,19 @@ class Leverancier extends Model
             $straatnaam,
             $huisnummer,
             $postcode,
-            $stad,
-        ]);
+            $stad
+        ): void {
+            DB::statement('CALL sp_UpdateLeverancierEnContact(?, ?, ?, ?, ?, ?, ?, ?, ?)', [
+                $leverancierId,
+                $naam,
+                $contactPersoon,
+                $leverancierNummer,
+                $mobiel,
+                $straatnaam,
+                $huisnummer,
+                $postcode,
+                $stad,
+            ]);
+        });
     }
 }

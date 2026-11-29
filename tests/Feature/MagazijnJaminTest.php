@@ -30,7 +30,11 @@ class MagazijnJaminTest extends TestCase
         $response->assertSee('Overzicht Magazijn Jamin');
         $response->assertSee('Mintnopjes');
         $response->assertDontSee('Winegums'); // Winegums is IsActief=0, niet zichtbaar in magazijn
-        $response->assertSee('Zoute Ruitjes');
+        $response->assertSee('Pagina 1 van 3');
+        $this->assertCount(4, $response->viewData('producten'));
+
+        $secondPage = $this->actingAs($user)->get(route('magazijn.index', ['page' => 2]));
+        $this->assertCount(4, $secondPage->viewData('producten'));
     }
 
     /**
@@ -48,6 +52,7 @@ class MagazijnJaminTest extends TestCase
         $response->assertSee('Bert van Linge');
         $response->assertSee('Mintnopjes');
         $response->assertSee('Datum laatste levering');
+        $this->assertCount(2, $response->viewData('leveringen'));
     }
 
     /**
@@ -79,6 +84,7 @@ class MagazijnJaminTest extends TestCase
         $response->assertSee('Gluten');
         $response->assertSee('Lactose');
         $response->assertSee('Soja');
+        $this->assertCount(3, $response->viewData('allergenen'));
     }
 
     /**

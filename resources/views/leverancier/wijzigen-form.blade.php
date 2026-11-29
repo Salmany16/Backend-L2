@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="head">
-        @if ($successMelding)
+        @if ($successMelding || $errorMelding)
             <meta http-equiv="refresh" content="3; url={{ route('leverancier.details', $leverancier->LeverancierId) }}">
         @endif
     </x-slot>
@@ -14,15 +14,15 @@
                 </h1>
 
                 @if ($successMelding)
-                    <div class="mb-6 p-4 bg-green-100 border border-green-400 text-green-700 rounded text-base font-semibold">
+                    <div class="mb-6 border border-black p-3 text-base">
                         {{ $successMelding }}
                     </div>
+                @endif
 
-                    <script>
-                        setTimeout(function() {
-                            window.location.href = "{{ route('leverancier.details', $leverancier->LeverancierId) }}";
-                        }, 3000);
-                    </script>
+                @if ($errorMelding)
+                    <div class="mb-6 border border-black p-3 text-base">
+                        {{ $errorMelding }}
+                    </div>
                 @endif
 
                 @if ($errors->any())
@@ -35,12 +35,12 @@
                     </div>
                 @endif
 
-                <form method="POST" action="{{ route('leverancier.update', $leverancier->LeverancierId) }}" class="max-w-2xl">
+                <form method="POST" action="{{ route('leverancier.update', $leverancier->LeverancierId) }}" class="max-w-3xl">
                     @csrf
 
                     <div class="space-y-4">
-                        <div>
-                            <label for="naam" class="block text-base font-normal text-gray-900 mb-1">Naam:</label>
+                        <div class="grid grid-cols-1 gap-1 sm:grid-cols-[12rem_minmax(0,1fr)] sm:items-center sm:gap-4">
+                            <label for="naam" class="text-base font-normal text-gray-900">Naam:</label>
                             <input
                                 type="text"
                                 id="naam"
@@ -51,8 +51,8 @@
                             >
                         </div>
 
-                        <div>
-                            <label for="contactpersoon" class="block text-base font-normal text-gray-900 mb-1">Contactpersoon:</label>
+                        <div class="grid grid-cols-1 gap-1 sm:grid-cols-[12rem_minmax(0,1fr)] sm:items-center sm:gap-4">
+                            <label for="contactpersoon" class="text-base font-normal text-gray-900">Contactpersoon:</label>
                             <input
                                 type="text"
                                 id="contactpersoon"
@@ -63,8 +63,8 @@
                             >
                         </div>
 
-                        <div>
-                            <label for="leveranciernummer" class="block text-base font-normal text-gray-900 mb-1">Leveranciernummer:</label>
+                        <div class="grid grid-cols-1 gap-1 sm:grid-cols-[12rem_minmax(0,1fr)] sm:items-center sm:gap-4">
+                            <label for="leveranciernummer" class="text-base font-normal text-gray-900">Leveranciernummer:</label>
                             <input
                                 type="text"
                                 id="leveranciernummer"
@@ -75,8 +75,8 @@
                             >
                         </div>
 
-                        <div>
-                            <label for="mobiel" class="block text-base font-normal text-gray-900 mb-1">Mobiel:</label>
+                        <div class="grid grid-cols-1 gap-1 sm:grid-cols-[12rem_minmax(0,1fr)] sm:items-center sm:gap-4">
+                            <label for="mobiel" class="text-base font-normal text-gray-900">Mobiel:</label>
                             <input
                                 type="text"
                                 id="mobiel"
@@ -87,8 +87,8 @@
                             >
                         </div>
 
-                        <div>
-                            <label for="straatnaam" class="block text-base font-normal text-gray-900 mb-1">Straatnaam:</label>
+                        <div class="grid grid-cols-1 gap-1 sm:grid-cols-[12rem_minmax(0,1fr)] sm:items-center sm:gap-4">
+                            <label for="straatnaam" class="text-base font-normal text-gray-900">Straatnaam:</label>
                             <input
                                 type="text"
                                 id="straatnaam"
@@ -99,8 +99,8 @@
                             >
                         </div>
 
-                        <div>
-                            <label for="huisnummer" class="block text-base font-normal text-gray-900 mb-1">Huisnummer:</label>
+                        <div class="grid grid-cols-1 gap-1 sm:grid-cols-[12rem_minmax(0,1fr)] sm:items-center sm:gap-4">
+                            <label for="huisnummer" class="text-base font-normal text-gray-900">Huisnummer:</label>
                             <input
                                 type="number"
                                 id="huisnummer"
@@ -111,8 +111,8 @@
                             >
                         </div>
 
-                        <div>
-                            <label for="postcode" class="block text-base font-normal text-gray-900 mb-1">Postcode:</label>
+                        <div class="grid grid-cols-1 gap-1 sm:grid-cols-[12rem_minmax(0,1fr)] sm:items-center sm:gap-4">
+                            <label for="postcode" class="text-base font-normal text-gray-900">Postcode:</label>
                             <input
                                 type="text"
                                 id="postcode"
@@ -123,8 +123,8 @@
                             >
                         </div>
 
-                        <div>
-                            <label for="stad" class="block text-base font-normal text-gray-900 mb-1">Stad:</label>
+                        <div class="grid grid-cols-1 gap-1 sm:grid-cols-[12rem_minmax(0,1fr)] sm:items-center sm:gap-4">
+                            <label for="stad" class="text-base font-normal text-gray-900">Stad:</label>
                             <input
                                 type="text"
                                 id="stad"
@@ -137,19 +137,27 @@
                     </div>
 
                     <div class="flex justify-between items-center mt-6">
-                        <button type="submit" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-6 rounded">
+                        <button type="submit" class="inline-block border border-gray-500 bg-white hover:bg-gray-100 text-gray-800 py-2 px-6">
                             Sla Op
                         </button>
                         <div class="flex gap-3">
-                            <a href="{{ route('leverancier.details', $leverancier->LeverancierId) }}" class="inline-block bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-2 px-4 rounded">
+                            <a href="{{ route('leverancier.details', $leverancier->LeverancierId) }}" class="inline-block border border-gray-500 bg-white hover:bg-gray-100 text-gray-800 py-2 px-4">
                                 Terug
                             </a>
-                            <a href="{{ route('dashboard') }}" class="inline-block bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-2 px-4 rounded">
+                            <a href="{{ route('dashboard') }}" class="inline-block border border-gray-500 bg-white hover:bg-gray-100 text-gray-800 py-2 px-4">
                                 Home
                             </a>
                         </div>
                     </div>
                 </form>
+
+                @if ($successMelding || $errorMelding)
+                    <script>
+                        setTimeout(function() {
+                            window.location.href = "{{ route('leverancier.details', $leverancier->LeverancierId) }}";
+                        }, 3000);
+                    </script>
+                @endif
 
             </div>
         </div>
