@@ -16,14 +16,14 @@ De gerichte geautomatiseerde tests zijn uitgevoerd tegen de geïsoleerde MySQL-t
 | Test ID | Omschrijving | Werkelijk resultaat | Status |
 | :--- | :--- | :--- | :---: |
 | **TG-01** | Link "Wijzigen Leveranciers" op homepage | Link is zichtbaar en verwijst naar het wijzigingsoverzicht. | **PASS** |
-| **TG-02** | Wijzigoverzicht met maximaal 4 leveranciers | Pagina 1 bevat 4 leveranciers; pagina 2 is beschikbaar. | **PASS** |
+| **TG-02** | Wijzigoverzicht zonder paginaknoppen | Alle 6 leveranciers worden tegelijk getoond. | **PASS** |
 | **TG-03** | Detailscherm Astra Sweets | Leveranciers- en adresgegevens worden getoond. | **PASS** |
 | **TG-04** | Scenario 01: Astra Sweets wijzigen | Mobiel en straatnaam worden opgeslagen; succesmelding en redirect na 3 seconden zijn aanwezig. | **PASS** |
 | **TG-05** | Scenario 02: De Bron met dubbel mobiel nummer | Database weigert de dubbele waarde; de exacte technische melding en redirect zijn aanwezig; De Bron blijft ongewijzigd. | **PASS** |
-| **TG-06** | Unit Test 1: paginering stored procedure | De procedure levert precies 4 records voor een pagina van 4. | **PASS** |
+| **TG-06** | Unit Test 1: stored procedure limiet | De procedure levert precies de 4 gevraagde records. | **PASS** |
 | **TG-07** | Unit Test 2: leverancierdetails | Leveranciers- en adresvelden zijn beschikbaar. | **PASS** |
 | **TG-08** | Validatie verplichte velden | Ontbrekende en ongeldige invoer geeft veldfouten. | **PASS** |
-| **TG-09** | Overzicht Magazijn | Alle 12 actieve producten worden op één pagina getoond, zonder paginering. | **PASS** |
+| **TG-09** | Overzichten | Alle records zijn zichtbaar zonder pijlen of paginanummers. | **PASS** |
 
 ## 2. Geautomatiseerde resultaten
 

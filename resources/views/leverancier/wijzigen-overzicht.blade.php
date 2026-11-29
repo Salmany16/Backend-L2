@@ -46,34 +46,7 @@
                     </tbody>
                 </table>
 
-                {{-- Server-side pagination (max 4 records per page) --}}
-                <div class="mt-4 flex justify-between items-center">
-                    <div class="sr-only">
-                        Pagina {{ $leveranciers->currentPage() }} van {{ $leveranciers->lastPage() }}
-                    </div>
-
-                    <div class="flex gap-1">
-                        @if ($leveranciers->onFirstPage())
-                            <span aria-label="Vorige pagina" aria-disabled="true" class="flex h-5 w-5 items-center justify-center border border-gray-500 bg-white text-xs text-gray-400 cursor-not-allowed">&lt;</span>
-                        @else
-                            <a href="{{ $leveranciers->previousPageUrl() }}" aria-label="Vorige pagina" class="flex h-5 w-5 items-center justify-center border border-gray-500 bg-white text-xs text-gray-800 hover:bg-gray-100">&lt;</a>
-                        @endif
-
-                        @for ($i = 1; $i <= $leveranciers->lastPage(); $i++)
-                            @if ($i == $leveranciers->currentPage())
-                                <span aria-current="page" class="flex h-5 w-5 items-center justify-center border border-gray-500 bg-gray-100 text-xs text-gray-800">{{ $i }}</span>
-                            @else
-                                <a href="{{ $leveranciers->url($i) }}" class="flex h-5 w-5 items-center justify-center border border-gray-500 bg-white text-xs text-gray-800 hover:bg-gray-100">{{ $i }}</a>
-                            @endif
-                        @endfor
-
-                        @if ($leveranciers->hasMorePages())
-                            <a href="{{ $leveranciers->nextPageUrl() }}" aria-label="Volgende pagina" class="flex h-5 w-5 items-center justify-center border border-gray-500 bg-white text-xs text-gray-800 hover:bg-gray-100">&gt;</a>
-                        @else
-                            <span aria-label="Volgende pagina" aria-disabled="true" class="flex h-5 w-5 items-center justify-center border border-gray-500 bg-white text-xs text-gray-400 cursor-not-allowed">&gt;</span>
-                        @endif
-                    </div>
-
+                <div class="mt-6 flex justify-end">
                     <a href="{{ route('dashboard') }}" class="inline-block border border-gray-500 bg-white px-3 py-1 text-xs text-gray-800 hover:bg-gray-100">
                         home
                     </a>

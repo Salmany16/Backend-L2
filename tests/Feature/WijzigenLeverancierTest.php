@@ -49,9 +49,9 @@ class WijzigenLeverancierTest extends TestCase
     }
 
     /**
-     * Wireframe-02: Overzicht leveranciers toont server-side pagination met maximaal 4 records.
+     * Wireframe-02: Overzicht toont alle leveranciers zonder paginering.
      */
-    public function test_wireframe_02_overzicht_leveranciers_applies_pagination_max_4(): void
+    public function test_wireframe_02_overzicht_leveranciers_shows_all_records_without_pagination(): void
     {
         $response = $this->actingAs($this->manager)->get(route('leverancier.wijzigen.index'));
 
@@ -59,9 +59,10 @@ class WijzigenLeverancierTest extends TestCase
         $response->assertSee('Overzicht Leveranciers');
         $response->assertSee('Astra Sweets');
         $response->assertSee('Venco');
+        $response->assertSee('Quality Street');
         $response->assertSee('✏️');
-        $response->assertSee('Pagina 1 van 2');
-        $this->assertCount(4, $response->viewData('leveranciers'));
+        $response->assertDontSee('Pagina 1 van 2');
+        $this->assertCount(6, $response->viewData('leveranciers'));
     }
 
     /**

@@ -8,20 +8,19 @@ use Illuminate\Http\Request;
 
 class LeveringController extends Controller
 {
-    public function show(Request $request, int $productId)
+    public function show(int $productId)
     {
         $product = Product::getById($productId);
         abort_if(! $product, 404);
 
-        $alleLeveringen = Levering::getLeveringDetails($productId);
-        $leveringen = $this->paginateArray($alleLeveringen, $request);
-        $leverancier = $alleLeveringen[0] ?? null;
+        $leveringen = Levering::getLeveringDetails($productId);
+        $leverancier = $leveringen[0] ?? null;
 
         $heeftVoorraad = ! ($product->AantalAanwezig === null || $product->AantalAanwezig == 0);
         $geenVoorraadMelding = '';
 
         if (! $heeftVoorraad) {
-            $leveringMetVolgende = collect($alleLeveringen)->whereNotNull('DatumEerstVolgendeLevering')->first() ?? $leverancier;
+            $leveringMetVolgende = collect($leveringen)->whereNotNull('DatumEerstVolgendeLevering')->first() ?? $leverancier;
             $datumStr = $leveringMetVolgende?->DatumEerstVolgendeLevering
                 ? date('d-m-Y', strtotime($leveringMetVolgende->DatumEerstVolgendeLevering))
                 : 'onbekend';

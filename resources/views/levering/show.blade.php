@@ -67,8 +67,6 @@
                     </tbody>
                 </table>
 
-                <x-table-pagination :paginator="$leveringen" />
-
                 <div class="mt-6 flex justify-end gap-3">
                     <a href="{{ route('magazijn.index') }}" class="inline-block bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-2 px-4 rounded">
                         Terug

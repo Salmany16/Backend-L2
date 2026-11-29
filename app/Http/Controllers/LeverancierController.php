@@ -6,7 +6,6 @@ use App\Models\Leverancier;
 use App\Models\Product;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
-use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Log;
 
 class LeverancierController extends Controller
@@ -14,22 +13,22 @@ class LeverancierController extends Controller
     /**
      * BE-opdracht 02: Overzicht leveranciers gesorteerd op aantal verschillende producten DESC.
      */
-    public function index(Request $request)
+    public function index()
     {
         return view('leverancier.index', [
-            'leveranciers' => $this->paginateArray(Leverancier::getOverzicht(), $request),
+            'leveranciers' => Leverancier::getOverzicht(),
         ]);
     }
 
     /**
      * BE-opdracht 02: Geleverde producten per leverancier.
      */
-    public function showProducten(Request $request, int $leverancierId)
+    public function showProducten(int $leverancierId)
     {
         $leverancier = Leverancier::getById($leverancierId);
         abort_if(! $leverancier, 404);
 
-        $producten = $this->paginateArray(Leverancier::getGeleverdeProducten($leverancierId), $request);
+        $producten = Leverancier::getGeleverdeProducten($leverancierId);
 
         return view('leverancier.producten', [
             'leverancier' => $leverancier,
@@ -82,27 +81,12 @@ class LeverancierController extends Controller
     }
 
     /**
-     * BE-opdracht 03 - Wireframe-02: Overzicht leveranciers met server-side pagination (max 4 records per pagina).
+     * BE-opdracht 03 - Wireframe-02: Overzicht van alle leveranciers.
      */
-    public function indexWijzigen(Request $request)
+    public function indexWijzigen()
     {
-        $perPage = 4;
-        $page = max((int) $request->input('page', 1), 1);
-        $total = Leverancier::getCount();
-        $page = min($page, max((int) ceil($total / $perPage), 1));
-        $offset = ($page - 1) * $perPage;
-        $leveranciersData = Leverancier::getOverzichtPaginering($offset, $perPage);
-
-        $leveranciers = new LengthAwarePaginator(
-            $leveranciersData,
-            $total,
-            $perPage,
-            $page,
-            ['path' => route('leverancier.wijzigen.index'), 'query' => $request->query()]
-        );
-
         return view('leverancier.wijzigen-overzicht', [
-            'leveranciers' => $leveranciers,
+            'leveranciers' => Leverancier::getOverzicht(),
         ]);
     }
 
