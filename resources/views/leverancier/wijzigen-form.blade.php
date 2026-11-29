@@ -14,7 +14,7 @@
                 </h1>
 
                 @if ($successMelding)
-                    <div class="mb-6 border border-black p-3 text-base">
+                    <div class="mb-6 p-4 bg-green-100 border border-green-400 text-green-700 rounded text-base font-semibold">
                         {{ $successMelding }}
                     </div>
                 @endif

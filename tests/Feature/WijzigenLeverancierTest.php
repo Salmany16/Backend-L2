@@ -111,6 +111,7 @@ class WijzigenLeverancierTest extends TestCase
         // 3. Verwachte melding en redirect na 3 seconden
         $updateResponse->assertStatus(200);
         $updateResponse->assertSee('De wijzigingen zijn doorgevoerd');
+        $updateResponse->assertSee('bg-green-100 border border-green-400 text-green-700', false);
         $updateResponse->assertSee('content="3; url='.route('leverancier.details', $astraSweetsId).'"', false);
 
         // 4. Controleer via Stored Procedure dat de gegevens daadwerkelijk zijn bijgewerkt in de database
