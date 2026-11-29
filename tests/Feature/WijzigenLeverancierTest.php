@@ -44,6 +44,7 @@ class WijzigenLeverancierTest extends TestCase
         $response->assertSee(route('leverancier.index'));
         $response->assertSee('Wijzigen Leveranciers');
         $response->assertSee(route('leverancier.wijzigen.index'));
+        $this->assertSame(3, substr_count($response->getContent(), 'Wijzigen Leveranciers'));
         $this->assertSame(3, substr_count($response->getContent(), 'bg-blue-600 hover:bg-blue-700'));
     }
 

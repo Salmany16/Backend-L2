@@ -4,7 +4,7 @@
 - **Tester:** YousufzaiS
 - **Klas:** IO-SD-2509AB
 - **Datum:** 29-11-2026
-- **Geautomatiseerd resultaat:** 18 tests geslaagd (101 assertions)
+- **Geautomatiseerd resultaat:** 18 tests geslaagd (102 assertions)
 - **Handmatige browsercontrole:** Nog uit te voeren
 
 ---
@@ -34,7 +34,7 @@ php artisan test --compact tests/Unit/LeverancierUnitTest.php tests/Feature/Wijz
 ```
 
 ```text
-18 tests passed (101 assertions)
+18 tests passed (102 assertions)
 ```
 
 ## 3. Nog uit te voeren
