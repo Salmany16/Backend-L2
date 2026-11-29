@@ -18,8 +18,11 @@
                     <x-nav-link :href="route('magazijn.index')" :active="request()->routeIs('magazijn.*', 'levering.*', 'allergeen.*')">
                         {{ __('Overzicht Magazijn Jamin') }}
                     </x-nav-link>
-                    <x-nav-link :href="route('leverancier.index')" :active="request()->routeIs('leverancier.*')">
+                    <x-nav-link :href="route('leverancier.index')" :active="request()->routeIs('leverancier.index', 'leverancier.producten', 'leverancier.levering.*')">
                         {{ __('Overzicht Leveranciers') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('leverancier.wijzigen.index')" :active="request()->routeIs('leverancier.wijzigen.index', 'leverancier.details', 'leverancier.edit', 'leverancier.update')">
+                        {{ __('Wijzigen Leveranciers') }}
                     </x-nav-link>
                 </div>
             </div>
@@ -79,8 +82,11 @@
             <x-responsive-nav-link :href="route('magazijn.index')" :active="request()->routeIs('magazijn.*', 'levering.*', 'allergeen.*')">
                 {{ __('Overzicht Magazijn Jamin') }}
             </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('leverancier.index')" :active="request()->routeIs('leverancier.*')">
+            <x-responsive-nav-link :href="route('leverancier.index')" :active="request()->routeIs('leverancier.index', 'leverancier.producten', 'leverancier.levering.*')">
                 {{ __('Overzicht Leveranciers') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('leverancier.wijzigen.index')" :active="request()->routeIs('leverancier.wijzigen.index', 'leverancier.details', 'leverancier.edit', 'leverancier.update')">
+                {{ __('Wijzigen Leveranciers') }}
             </x-responsive-nav-link>
         </div>
 

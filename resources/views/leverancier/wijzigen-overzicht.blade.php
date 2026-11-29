@@ -46,39 +46,9 @@
                     </tbody>
                 </table>
 
-                {{-- Server-side pagination (max 4 records per page) --}}
-                <div class="mt-4 flex justify-between items-center">
-                    <div class="text-sm text-gray-600">
-                        Pagina {{ $leveranciers->currentPage() }} van {{ $leveranciers->lastPage() }} (Totaal {{ $leveranciers->total() }} leveranciers)
-                    </div>
-
-                    <div class="flex gap-2">
-                        @if ($leveranciers->onFirstPage())
-                            <span class="px-3 py-1 bg-gray-100 text-gray-400 border border-gray-300 rounded cursor-not-allowed">Vorige</span>
-                        @else
-                            <a href="{{ $leveranciers->previousPageUrl() }}" class="px-3 py-1 bg-white hover:bg-gray-100 text-gray-800 border border-gray-300 rounded">Vorige</a>
-                        @endif
-
-                        @for ($i = 1; $i <= $leveranciers->lastPage(); $i++)
-                            @if ($i == $leveranciers->currentPage())
-                                <span class="px-3 py-1 bg-blue-600 text-white font-bold border border-blue-600 rounded">{{ $i }}</span>
-                            @else
-                                <a href="{{ $leveranciers->url($i) }}" class="px-3 py-1 bg-white hover:bg-gray-100 text-gray-800 border border-gray-300 rounded">{{ $i }}</a>
-                            @endif
-                        @endfor
-
-                        @if ($leveranciers->hasMorePages())
-                            <a href="{{ $leveranciers->nextPageUrl() }}" class="px-3 py-1 bg-white hover:bg-gray-100 text-gray-800 border border-gray-300 rounded">Volgende</a>
-                        @else
-                            <span class="px-3 py-1 bg-gray-100 text-gray-400 border border-gray-300 rounded cursor-not-allowed">Volgende</span>
-                        @endif
-                    </div>
-                </div>
-
-                {{-- Knoppen onderaan (Home rechts uitgelijnd volgens Wireframe-02) --}}
                 <div class="mt-6 flex justify-end">
-                    <a href="{{ route('dashboard') }}" class="inline-block bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-2 px-4 rounded">
-                        Home
+                    <a href="{{ route('dashboard') }}" class="inline-block border border-gray-500 bg-white px-3 py-1 text-xs text-gray-800 hover:bg-gray-100">
+                        home
                     </a>
                 </div>
 

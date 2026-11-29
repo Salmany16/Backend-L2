@@ -51,7 +51,7 @@ Beschrijving: Bevat de identificatie- en contactpersoongegevens van leveranciers
 | `Naam` | VARCHAR | 100 | Nee | - | - | Naam van het leveranciersbedrijf |
 | `ContactPersoon` | VARCHAR | 100 | Nee | - | - | Naam van de vaste contactpersoon |
 | `LeverancierNummer` | VARCHAR | 20 | Nee | - | - | Uniek nummer van de leverancier (bijv. L1029384719) |
-| `Mobiel` | VARCHAR | 20 | Nee | - | - | Mobiel telefoonnummer contactpersoon |
+| `Mobiel` | VARCHAR | 20 | Nee | UNIQUE | - | Uniek mobiel telefoonnummer; een dubbel nummer wordt bij wijzigen geweigerd |
 | `IsActief` | BIT | 1 | Nee | - | 1 | Geeft aan of record actief is |
 | `Opmerking` | VARCHAR | 250 | Ja | - | NULL | Optionele opmerkingen |
 | `DatumAangemaakt` | DATETIME | 6 | Nee | - | CURRENT_TIMESTAMP(6) | Tijdstip van creatie record |
@@ -59,6 +59,9 @@ Beschrijving: Bevat de identificatie- en contactpersoongegevens van leveranciers
 
 **Foreign Keys:**
 - `FK_Leverancier_ContactId`: `ContactId` verwijst naar `Contact(Id)` met `ON DELETE SET NULL ON UPDATE CASCADE`.
+
+**Unique key:**
+- `leverancier_mobiel_unique`: voorkomt dat twee leveranciers hetzelfde mobiele nummer gebruiken.
 
 ---
 

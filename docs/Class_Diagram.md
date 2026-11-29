@@ -103,7 +103,7 @@ classDiagram
         +showProducten(int leverancierId) View
         +showLeveringForm(int leverancierId, int productId) View
         +slaLeveringOp(Request request, int leverancierId, int productId) RedirectResponse
-        +indexWijzigen(Request request) View
+        +indexWijzigen() View
         +showDetails(int leverancierId) View
         +edit(int leverancierId) View
         +update(Request request, int leverancierId) View
@@ -129,6 +129,6 @@ classDiagram
    - `LeverancierController` fungeert als de dirigent tussen HTTP verzoeken en de modellen.
    - Valideert formulierinvoer en geeft bewerkte data door aan de views.
 3. **View Laag (Blade)**:
-   - `leverancier.wijzigen-overzicht`: Wireframe-02 met server-side pagination (max 4 records per pagina).
+   - `leverancier.wijzigen-overzicht`: Wireframe-02 met alle leveranciers tegelijk en zonder paginaknoppen.
    - `leverancier.details`: Wireframe-03 toont detailkaart met leveranciers- en contactgegevens.
-   - `leverancier.wijzigen-form`: Wireframe-04 bewerkingsformulier met 3-seconden redirect na succesvolle opslag.
+   - `leverancier.wijzigen-form`: Wireframe-04 tweekoloms bewerkingsformulier met 3-seconden redirect na succesvolle opslag of een databasefout.

@@ -26,8 +26,7 @@ class LeverancierUnitTest extends TestCase
         $leveranciers = Leverancier::getOverzichtPaginering(0, $limit);
 
         $this->assertIsArray($leveranciers);
-        $this->assertLessThanOrEqual($limit, count($leveranciers));
-        $this->assertNotEmpty($leveranciers);
+        $this->assertCount($limit, $leveranciers);
         $this->assertObjectHasProperty('Naam', $leveranciers[0]);
         $this->assertObjectHasProperty('LeverancierNummer', $leveranciers[0]);
     }

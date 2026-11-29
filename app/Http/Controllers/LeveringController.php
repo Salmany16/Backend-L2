@@ -13,14 +13,14 @@ class LeveringController extends Controller
         $product = Product::getById($productId);
         abort_if(! $product, 404);
 
-        $leveringen = collect(Levering::getLeveringDetails($productId));
-        $leverancier = $leveringen->first();
+        $leveringen = Levering::getLeveringDetails($productId);
+        $leverancier = $leveringen[0] ?? null;
 
         $heeftVoorraad = ! ($product->AantalAanwezig === null || $product->AantalAanwezig == 0);
         $geenVoorraadMelding = '';
 
         if (! $heeftVoorraad) {
-            $leveringMetVolgende = $leveringen->whereNotNull('DatumEerstVolgendeLevering')->first() ?? $leverancier;
+            $leveringMetVolgende = collect($leveringen)->whereNotNull('DatumEerstVolgendeLevering')->first() ?? $leverancier;
             $datumStr = $leveringMetVolgende?->DatumEerstVolgendeLevering
                 ? date('d-m-Y', strtotime($leveringMetVolgende->DatumEerstVolgendeLevering))
                 : 'onbekend';

@@ -18,7 +18,7 @@ class LeverancierTest extends TestCase
     }
 
     /**
-     * Test 1: Wireframe-01 – Overzicht leveranciers wordt getoond.
+     * Test 1: Wireframe-01 – Alle leveranciers worden op één pagina getoond.
      */
     public function test_overzicht_leveranciers_wordt_getoond(): void
     {
@@ -32,6 +32,8 @@ class LeverancierTest extends TestCase
         $response->assertSee('Astra Sweets');
         $response->assertSee('Haribo');
         $response->assertSee('Quality Street');
+        $response->assertDontSee('Pagina 1 van 2');
+        $this->assertCount(6, $response->viewData('leveranciers'));
     }
 
     /**
@@ -48,6 +50,7 @@ class LeverancierTest extends TestCase
         $response->assertSee('Geleverde producten');
         $response->assertSee('Venco');
         $response->assertSee('Mintnopjes');
+        $this->assertCount(3, $response->viewData('producten'));
     }
 
     /**

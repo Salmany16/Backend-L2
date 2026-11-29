@@ -4,8 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Leverancier;
 use App\Models\Product;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
-use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\Log;
 
 class LeverancierController extends Controller
 {
@@ -80,27 +81,12 @@ class LeverancierController extends Controller
     }
 
     /**
-     * BE-opdracht 03 - Wireframe-02: Overzicht leveranciers met server-side pagination (max 4 records per pagina).
+     * BE-opdracht 03 - Wireframe-02: Overzicht van alle leveranciers.
      */
-    public function indexWijzigen(Request $request)
+    public function indexWijzigen()
     {
-        $perPage = 4;
-        $page = max((int) $request->input('page', 1), 1);
-        $offset = ($page - 1) * $perPage;
-
-        $leveranciersData = Leverancier::getOverzichtPaginering($offset, $perPage);
-        $total = Leverancier::getCount();
-
-        $leveranciers = new LengthAwarePaginator(
-            $leveranciersData,
-            $total,
-            $perPage,
-            $page,
-            ['path' => route('leverancier.wijzigen.index'), 'query' => $request->query()]
-        );
-
         return view('leverancier.wijzigen-overzicht', [
-            'leveranciers' => $leveranciers,
+            'leveranciers' => Leverancier::getOverzicht(),
         ]);
     }
 
@@ -127,7 +113,8 @@ class LeverancierController extends Controller
 
         return view('leverancier.wijzigen-form', [
             'leverancier' => $leverancier,
-            'successMelding' => null,
+            'successMelding' => session('successMelding'),
+            'errorMelding' => session('errorMelding'),
         ]);
     }
 
@@ -136,7 +123,7 @@ class LeverancierController extends Controller
      */
     public function update(Request $request, int $leverancierId)
     {
-        $request->validate([
+        $validated = $request->validate([
             'naam' => ['required', 'string', 'max:100'],
             'contactpersoon' => ['required', 'string', 'max:100'],
             'leveranciernummer' => ['required', 'string', 'max:20'],
@@ -150,23 +137,36 @@ class LeverancierController extends Controller
         $leverancier = Leverancier::getDetailsEnAdres($leverancierId);
         abort_if(! $leverancier, 404);
 
-        Leverancier::updateEnContact(
-            $leverancierId,
-            $request->input('naam'),
-            $request->input('contactpersoon'),
-            $request->input('leveranciernummer'),
-            $request->input('mobiel'),
-            $request->input('straatnaam'),
-            (int) $request->input('huisnummer'),
-            $request->input('postcode'),
-            $request->input('stad')
-        );
+        try {
+            Leverancier::updateEnContact(
+                $leverancierId,
+                $validated['naam'],
+                $validated['contactpersoon'],
+                $validated['leveranciernummer'],
+                $validated['mobiel'],
+                $validated['straatnaam'],
+                (int) $validated['huisnummer'],
+                $validated['postcode'],
+                $validated['stad']
+            );
+        } catch (QueryException $exception) {
+            Log::error('Leverancier update failed due to a database error.', [
+                'leverancier_id' => $leverancierId,
+                'exception' => $exception,
+            ]);
+
+            return redirect()
+                ->route('leverancier.edit', $leverancierId)
+                ->withInput($validated)
+                ->with('errorMelding', 'Door een technische storing is het niet mogelijk de wijziging door te voeren. Probeer het op een later moment nog eens');
+        }
 
         $bijgewerkteLeverancier = Leverancier::getDetailsEnAdres($leverancierId);
 
         return view('leverancier.wijzigen-form', [
             'leverancier' => $bijgewerkteLeverancier,
             'successMelding' => 'De wijzigingen zijn doorgevoerd',
+            'errorMelding' => null,
         ]);
     }
 }
