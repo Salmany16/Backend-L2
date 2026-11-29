@@ -25,6 +25,6 @@ Dit testplan beschrijft de testaanpak voor de functionaliteit **Wijzigen Leveran
 | **TG-06** | Unit Test 1 | Paginering limiet van `getOverzichtPaginering` | Database gevuld met testdata | Roep `Leverancier::getOverzichtPaginering(0, 4)` aan | Methode retourneert precies 4 records op pagina 1. |
 | **TG-07** | Unit Test 2 | Data integriteit van `getDetailsEnAdres` | Database gevuld met testdata | Roep `Leverancier::getDetailsEnAdres(2)` aan | Retourneert leveranciers- én contactadresvelden (Straatnaam, Huisnummer, Postcode, Stad) via Stored Procedure. |
 | **TG-08** | Validatie | Verplichte velden | Ingelogd en op wijzigingsformulier | Maak verplichte velden leeg en klik op 'Sla Op' | Validatie toont veldfouten en voorkomt dat ongeldige gegevens worden opgeslagen. |
-| **TG-09** | Overige overzichten | Paginering op pagina's met meerdere records | Database gevuld met testdata | Open Magazijn, Overzicht Leveranciers en andere tabellen met meerdere records | Server-side paginering toont maximaal 4 records per pagina. |
+| **TG-09** | Overzicht Magazijn | Alle actieve producten op één pagina | Database gevuld met testdata | Open Overzicht Magazijn Jamin | Alle 12 actieve producten worden getoond zonder paginering. |
 
-**Wireframe-04:** de labels staan links van de invoervelden. De knoppen hebben een witte achtergrond met een rand, zoals in de wireframe.
+**Overige recordoverzichten:** paginering blijft toegepast. **Wireframe-04:** de labels staan links van de invoervelden; de knoppen hebben een witte achtergrond met een rand.

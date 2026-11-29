@@ -23,7 +23,7 @@ De gerichte geautomatiseerde tests zijn uitgevoerd tegen de geïsoleerde MySQL-t
 | **TG-06** | Unit Test 1: paginering stored procedure | De procedure levert precies 4 records voor een pagina van 4. | **PASS** |
 | **TG-07** | Unit Test 2: leverancierdetails | Leveranciers- en adresvelden zijn beschikbaar. | **PASS** |
 | **TG-08** | Validatie verplichte velden | Ontbrekende en ongeldige invoer geeft veldfouten. | **PASS** |
-| **TG-09** | Paginering overige recordoverzichten | Leveranciers- en magazijnoverzichten tonen maximaal 4 rijen; product-, allergenen- en leveringslijsten gebruiken ook paginators. | **PASS** |
+| **TG-09** | Overzicht Magazijn | Alle 12 actieve producten worden op één pagina getoond, zonder paginering. | **PASS** |
 
 ## 2. Geautomatiseerde resultaten
 

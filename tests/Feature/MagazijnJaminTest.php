@@ -30,11 +30,9 @@ class MagazijnJaminTest extends TestCase
         $response->assertSee('Overzicht Magazijn Jamin');
         $response->assertSee('Mintnopjes');
         $response->assertDontSee('Winegums'); // Winegums is IsActief=0, niet zichtbaar in magazijn
-        $response->assertSee('Pagina 1 van 3');
-        $this->assertCount(4, $response->viewData('producten'));
-
-        $secondPage = $this->actingAs($user)->get(route('magazijn.index', ['page' => 2]));
-        $this->assertCount(4, $secondPage->viewData('producten'));
+        $response->assertSee('Zoute Ruitjes');
+        $response->assertDontSee('Pagina 1 van 3');
+        $this->assertCount(12, $response->viewData('producten'));
     }
 
     /**

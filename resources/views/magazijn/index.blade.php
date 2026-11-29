@@ -45,8 +45,6 @@
                     </tbody>
                 </table>
 
-                <x-table-pagination :paginator="$producten" />
-
                 <div class="mt-6 flex justify-end">
                     <a href="{{ route('dashboard') }}" class="inline-block bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-2 px-4 rounded">
                         Home
