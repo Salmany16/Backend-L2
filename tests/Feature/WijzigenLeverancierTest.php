@@ -159,6 +159,7 @@ class WijzigenLeverancierTest extends TestCase
 
         $formResponse = $this->get(route('leverancier.edit', $deBronId));
         $formResponse->assertSee('Door een technische storing is het niet mogelijk de wijziging door te voeren. Probeer het op een later moment nog eens');
+        $formResponse->assertSee('bg-red-100 border border-red-400 text-red-700', false);
         $formResponse->assertSee('content="3; url='.route('leverancier.details', $deBronId).'"', false);
 
         $deBronAfter = Leverancier::getDetailsEnAdres($deBronId);

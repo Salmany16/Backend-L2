@@ -20,7 +20,7 @@
                 @endif
 
                 @if ($errorMelding)
-                    <div class="mb-6 border border-black p-3 text-base">
+                    <div class="mb-6 p-4 bg-red-100 border border-red-400 text-red-700 rounded text-base font-semibold">
                         {{ $errorMelding }}
                     </div>
                 @endif
