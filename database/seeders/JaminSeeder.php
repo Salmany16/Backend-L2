@@ -45,6 +45,7 @@ class JaminSeeder extends Seeder
             ['Id' => 11, 'Naam' => 'Drop Munten', 'Barcode' => '8719587322345', 'IsActief' => 1, 'Opmerking' => null, 'DatumAangemaakt' => now(), 'DatumGewijzigd' => now()],
             ['Id' => 12, 'Naam' => 'Kruis Drop', 'Barcode' => '8719587322265', 'IsActief' => 1, 'Opmerking' => null, 'DatumAangemaakt' => now(), 'DatumGewijzigd' => now()],
             ['Id' => 13, 'Naam' => 'Zoute Ruitjes', 'Barcode' => '8719587323256', 'IsActief' => 1, 'Opmerking' => null, 'DatumAangemaakt' => now(), 'DatumGewijzigd' => now()],
+            ['Id' => 14, 'Naam' => "Drop Ninja's", 'Barcode' => '8719587323277', 'IsActief' => 1, 'Opmerking' => null, 'DatumAangemaakt' => now(), 'DatumGewijzigd' => now()],
         ]);
 
         // 2. Leveranciers (inclusief ContactId)
@@ -55,6 +56,7 @@ class JaminSeeder extends Seeder
             ['Id' => 4, 'ContactId' => 4, 'Naam' => 'Basset', 'ContactPersoon' => 'Joyce Stelterberg', 'LeverancierNummer' => 'L1023845773', 'Mobiel' => '06-48293823', 'IsActief' => 1, 'Opmerking' => null, 'DatumAangemaakt' => now(), 'DatumGewijzigd' => now()],
             ['Id' => 5, 'ContactId' => 5, 'Naam' => 'De Bron', 'ContactPersoon' => 'Remco Veenstra', 'LeverancierNummer' => 'L1023857736', 'Mobiel' => '06-34291234', 'IsActief' => 1, 'Opmerking' => null, 'DatumAangemaakt' => now(), 'DatumGewijzigd' => now()],
             ['Id' => 6, 'ContactId' => 6, 'Naam' => 'Quality Street', 'ContactPersoon' => 'Johan Nooij', 'LeverancierNummer' => 'L1029234586', 'Mobiel' => '06-23458456', 'IsActief' => 1, 'Opmerking' => null, 'DatumAangemaakt' => now(), 'DatumGewijzigd' => now()],
+            ['Id' => 7, 'ContactId' => null, 'Naam' => 'Hom Ken Food', 'ContactPersoon' => 'Hom Ken', 'LeverancierNummer' => 'L1029234599', 'Mobiel' => '06-23458477', 'IsActief' => 1, 'Opmerking' => null, 'DatumAangemaakt' => now(), 'DatumGewijzigd' => now()],
         ]);
 
         // 3. Allergenen
@@ -97,6 +99,7 @@ class JaminSeeder extends Seeder
             ['Id' => 10, 'ProductId' => 13, 'AllergeenId' => 1, 'IsActief' => 1, 'Opmerking' => null, 'DatumAangemaakt' => now(), 'DatumGewijzigd' => now()],
             ['Id' => 11, 'ProductId' => 13, 'AllergeenId' => 4, 'IsActief' => 1, 'Opmerking' => null, 'DatumAangemaakt' => now(), 'DatumGewijzigd' => now()],
             ['Id' => 12, 'ProductId' => 13, 'AllergeenId' => 5, 'IsActief' => 1, 'Opmerking' => null, 'DatumAangemaakt' => now(), 'DatumGewijzigd' => now()],
+            ['Id' => 13, 'ProductId' => 14, 'AllergeenId' => 5, 'IsActief' => 1, 'Opmerking' => null, 'DatumAangemaakt' => now(), 'DatumGewijzigd' => now()],
         ]);
 
         // 6. ProductPerLeverancier
@@ -118,6 +121,7 @@ class JaminSeeder extends Seeder
             ['Id' => 15, 'LeverancierId' => 5, 'ProductId' => 11, 'DatumLevering' => '2023-04-19', 'Aantal' => 60, 'DatumEerstVolgendeLevering' => '2023-04-26', 'IsActief' => 1, 'Opmerking' => null, 'DatumAangemaakt' => now(), 'DatumGewijzigd' => now()],
             ['Id' => 16, 'LeverancierId' => 5, 'ProductId' => 12, 'DatumLevering' => '2023-04-11', 'Aantal' => 45, 'DatumEerstVolgendeLevering' => null, 'IsActief' => 1, 'Opmerking' => null, 'DatumAangemaakt' => now(), 'DatumGewijzigd' => now()],
             ['Id' => 17, 'LeverancierId' => 5, 'ProductId' => 13, 'DatumLevering' => '2023-04-12', 'Aantal' => 23, 'DatumEerstVolgendeLevering' => null, 'IsActief' => 1, 'Opmerking' => null, 'DatumAangemaakt' => now(), 'DatumGewijzigd' => now()],
+            ['Id' => 18, 'LeverancierId' => 7, 'ProductId' => 14, 'DatumLevering' => '2023-04-14', 'Aantal' => 20, 'DatumEerstVolgendeLevering' => null, 'IsActief' => 1, 'Opmerking' => null, 'DatumAangemaakt' => now(), 'DatumGewijzigd' => now()],
         ]);
     }
 }

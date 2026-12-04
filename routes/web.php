@@ -38,6 +38,10 @@ Route::middleware('auth')->group(function () {
     // BE-opdracht 01: Detailscherm Allergeneninformatie
     Route::get('/allergeen/{productId}', [AllergeenController::class, 'show'])->name('allergeen.show');
 
+    // BE-opdracht 04: Overzicht Allergenen en leveranciersgegevens
+    Route::get('/allergenen', [AllergeenController::class, 'index'])->name('allergenen.index');
+    Route::get('/allergenen/leverancier/{leverancierId}', [AllergeenController::class, 'showLeverancier'])->name('allergenen.leverancier');
+
     // BE-opdracht 02: Leveranciers beheer
     Route::get('/leverancier', [LeverancierController::class, 'index'])->name('leverancier.index');
     Route::get('/leverancier/{leverancierId}/producten', [LeverancierController::class, 'showProducten'])->name('leverancier.producten');

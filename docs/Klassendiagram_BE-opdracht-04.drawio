@@ -1,0 +1,58 @@
+<mxfile host="Electron" agent="Backend-L2" version="28.0.6">
+  <diagram id="jamin-be4" name="Pagina-1">
+    <mxGraphModel dx="1280" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="controller" value="&lt;b&gt;AllergeenController&lt;/b&gt;&lt;hr&gt;+ index(Request): View&lt;br&gt;+ showLeverancier(int): View&lt;br&gt;+ show(Request, int): View" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="220" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="base" value="&lt;b&gt;Controller&lt;/b&gt;&lt;hr&gt;# paginationOffset(Request): int&lt;br&gt;# paginateStoredProcedureResults(...): LengthAwarePaginator" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="180" width="220" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="allergen" value="&lt;b&gt;Allergeen&lt;/b&gt;&lt;hr&gt;+ Id: int&lt;br&gt;+ Naam: string&lt;br&gt;+ Omschrijving: string&lt;br&gt;+ getActieveAllergenen(): array&lt;br&gt;+ getOverzichtPaginering(...): array&lt;br&gt;+ getOverzichtCount(...): int" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="310" y="40" width="240" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="product" value="&lt;b&gt;Product&lt;/b&gt;&lt;hr&gt;+ Id: int&lt;br&gt;+ Naam: string&lt;br&gt;+ Barcode: string&lt;br&gt;+ IsActief: bool&lt;br&gt;+ getById(int): object" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="310" y="230" width="240" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="supplier" value="&lt;b&gt;Leverancier&lt;/b&gt;&lt;hr&gt;+ Id: int&lt;br&gt;+ ContactId: int?&lt;br&gt;+ Naam: string&lt;br&gt;+ ContactPersoon: string&lt;br&gt;+ Mobiel: string&lt;br&gt;+ getDetailsEnAdres(int): object" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="310" y="400" width="240" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="contact" value="&lt;b&gt;Contact&lt;/b&gt;&lt;hr&gt;+ Id: int&lt;br&gt;+ Straat: string&lt;br&gt;+ Huisnummer: int&lt;br&gt;+ Postcode: string&lt;br&gt;+ Stad: string" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="600" y="400" width="180" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="ppa" value="&lt;b&gt;ProductPerAllergeen&lt;/b&gt;&lt;hr&gt;+ Id: int&lt;br&gt;+ ProductId: int&lt;br&gt;+ AllergeenId: int&lt;br&gt;+ IsActief: bool" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="600" y="40" width="180" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="ppl" value="&lt;b&gt;ProductPerLeverancier&lt;/b&gt;&lt;hr&gt;+ Id: int&lt;br&gt;+ LeverancierId: int&lt;br&gt;+ ProductId: int&lt;br&gt;+ DatumLevering: date&lt;br&gt;+ Aantal: int" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="600" y="210" width="180" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge1" value="Extends" style="endArrow=block;endSize=12;endFill=0;html=1;" edge="1" parent="1" source="controller" target="base">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge2" value="gebruikt" style="endArrow=open;endSize=12;html=1;" edge="1" parent="1" source="controller" target="allergen">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge3" value="gebruikt" style="endArrow=open;endSize=12;html=1;" edge="1" parent="1" source="controller" target="supplier">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge4" value="*" style="endArrow=open;html=1;" edge="1" parent="1" source="ppa" target="product">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge5" value="*" style="endArrow=open;html=1;" edge="1" parent="1" source="ppa" target="allergen">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge6" value="1" style="endArrow=open;html=1;" edge="1" parent="1" source="supplier" target="contact">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge7" value="*" style="endArrow=open;html=1;" edge="1" parent="1" source="ppl" target="product">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge8" value="*" style="endArrow=open;html=1;" edge="1" parent="1" source="ppl" target="supplier">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
