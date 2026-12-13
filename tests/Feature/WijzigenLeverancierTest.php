@@ -45,13 +45,13 @@ class WijzigenLeverancierTest extends TestCase
         $response->assertSee('Wijzigen Leveranciers');
         $response->assertSee(route('leverancier.wijzigen.index'));
         $this->assertSame(3, substr_count($response->getContent(), 'Wijzigen Leveranciers'));
-        $this->assertSame(3, substr_count($response->getContent(), 'bg-blue-600 hover:bg-blue-700'));
+        $this->assertSame(4, substr_count($response->getContent(), 'bg-blue-600 hover:bg-blue-700'));
     }
 
     /**
-     * Wireframe-02: Overzicht toont alle leveranciers zonder paginering.
+     * Wireframe-02: Overzicht toont maximaal vier leveranciers per pagina.
      */
-    public function test_wireframe_02_overzicht_leveranciers_shows_all_records_without_pagination(): void
+    public function test_wireframe_02_overzicht_leveranciers_uses_four_record_pages(): void
     {
         $response = $this->actingAs($this->manager)->get(route('leverancier.wijzigen.index'));
 
@@ -59,10 +59,19 @@ class WijzigenLeverancierTest extends TestCase
         $response->assertSee('Overzicht Leveranciers');
         $response->assertSee('Astra Sweets');
         $response->assertSee('Venco');
-        $response->assertSee('Quality Street');
+        $response->assertSee('Basset');
+        $response->assertDontSee('De Bron');
         $response->assertSee('✏️');
-        $response->assertDontSee('Pagina 1 van 2');
-        $this->assertCount(6, $response->viewData('leveranciers'));
+        $response->assertSee('Pagina 1 van 2');
+        $this->assertCount(4, $response->viewData('leveranciers'));
+        $this->assertSame(7, $response->viewData('leveranciers')->total());
+
+        $secondPage = $this->get(route('leverancier.wijzigen.index', ['page' => 2]));
+
+        $secondPage->assertSee('De Bron');
+        $secondPage->assertSee('Quality Street');
+        $secondPage->assertSee('Hom Ken Food');
+        $this->assertCount(3, $secondPage->viewData('leveranciers'));
     }
 
     /**

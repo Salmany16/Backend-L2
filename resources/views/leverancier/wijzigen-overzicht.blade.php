@@ -46,6 +46,8 @@
                     </tbody>
                 </table>
 
+                <x-simple-pagination :paginator="$leveranciers" />
+
                 <div class="mt-6 flex justify-end">
                     <a href="{{ route('dashboard') }}" class="inline-block border border-gray-500 bg-white px-3 py-1 text-xs text-gray-800 hover:bg-gray-100">
                         home

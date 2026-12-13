@@ -27,11 +27,35 @@ class Leverancier extends Model
     }
 
     /**
+     * Stored Procedure: sp_GetLeveranciersOverzichtPagina
+     */
+    public static function getOverzichtPagina(int $offset, int $limit): array
+    {
+        return DB::select('CALL sp_GetLeveranciersOverzichtPagina(?, ?)', [$offset, $limit]);
+    }
+
+    /**
      * Stored Procedure: sp_GetGeleverdeProdPerLeverancier
      */
     public static function getGeleverdeProducten(int $leverancierId): array
     {
         return DB::select('CALL sp_GetGeleverdeProdPerLeverancier(?)', [$leverancierId]);
+    }
+
+    /**
+     * Stored Procedure: sp_GetGeleverdeProdPerLeverancierPaginering
+     */
+    public static function getGeleverdeProductenPaginering(int $leverancierId, int $offset, int $limit): array
+    {
+        return DB::select('CALL sp_GetGeleverdeProdPerLeverancierPaginering(?, ?, ?)', [$leverancierId, $offset, $limit]);
+    }
+
+    /**
+     * Stored Procedure: sp_GetGeleverdeProdPerLeverancierCount
+     */
+    public static function getGeleverdeProductenCount(int $leverancierId): int
+    {
+        return (int) (DB::select('CALL sp_GetGeleverdeProdPerLeverancierCount(?)', [$leverancierId])[0]->Totaal ?? 0);
     }
 
     /**

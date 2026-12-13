@@ -28,6 +28,22 @@ class Product extends Model
         return DB::select('CALL sp_GetMagazijnOverzicht()');
     }
 
+    /**
+     * Stored Procedure: sp_GetMagazijnOverzichtPaginering
+     */
+    public static function getMagazijnOverzichtPaginering(int $offset, int $limit): array
+    {
+        return DB::select('CALL sp_GetMagazijnOverzichtPaginering(?, ?)', [$offset, $limit]);
+    }
+
+    /**
+     * Stored Procedure: sp_GetMagazijnOverzichtCount
+     */
+    public static function getMagazijnOverzichtCount(): int
+    {
+        return (int) (DB::select('CALL sp_GetMagazijnOverzichtCount()')[0]->Totaal ?? 0);
+    }
+
     public static function getById(int $id): ?object
     {
         return DB::select('CALL sp_GetProductById(?)', [$id])[0] ?? null;

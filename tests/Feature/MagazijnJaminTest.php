@@ -18,7 +18,7 @@ class MagazijnJaminTest extends TestCase
     }
 
     /**
-     * Test 1: Scherm Overzicht Magazijn Jamin toont producten gesorteerd op Barcode.
+     * Test 1: Scherm Overzicht Magazijn Jamin toont maximaal vier producten per pagina.
      */
     public function test_overzicht_magazijn_wordt_getoond(): void
     {
@@ -30,9 +30,8 @@ class MagazijnJaminTest extends TestCase
         $response->assertSee('Overzicht Magazijn Jamin');
         $response->assertSee('Mintnopjes');
         $response->assertDontSee('Winegums'); // Winegums is IsActief=0, niet zichtbaar in magazijn
-        $response->assertSee('Zoute Ruitjes');
-        $response->assertDontSee('Pagina 1 van 3');
-        $this->assertCount(12, $response->viewData('producten'));
+        $response->assertSee('Pagina 1 van 4');
+        $this->assertCount(4, $response->viewData('producten'));
     }
 
     /**

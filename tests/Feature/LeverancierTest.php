@@ -18,9 +18,9 @@ class LeverancierTest extends TestCase
     }
 
     /**
-     * Test 1: Wireframe-01 – Alle leveranciers worden op één pagina getoond.
+     * Test 1: Wireframe-01 – Leveranciers worden met maximaal vier records per pagina getoond.
      */
-    public function test_overzicht_leveranciers_wordt_getoond(): void
+    public function test_overzicht_leveranciers_uses_four_record_pages(): void
     {
         $user = User::first() ?? User::factory()->create();
 
@@ -31,9 +31,14 @@ class LeverancierTest extends TestCase
         $response->assertSee('Venco');
         $response->assertSee('Astra Sweets');
         $response->assertSee('Haribo');
-        $response->assertSee('Quality Street');
-        $response->assertDontSee('Pagina 1 van 2');
-        $this->assertCount(6, $response->viewData('leveranciers'));
+        $response->assertSee('Pagina 1 van 2');
+        $this->assertCount(4, $response->viewData('leveranciers'));
+
+        $secondPage = $this->get(route('leverancier.index', ['page' => 2]));
+
+        $secondPage->assertSee('Quality Street');
+        $secondPage->assertSee('Hom Ken Food');
+        $this->assertCount(3, $secondPage->viewData('leveranciers'));
     }
 
     /**

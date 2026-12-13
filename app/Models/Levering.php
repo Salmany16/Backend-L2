@@ -23,6 +23,22 @@ class Levering extends Model
         return DB::select('CALL sp_GetLeveringDetails(?)', [$productId]);
     }
 
+    /**
+     * Stored Procedure: sp_GetLeveringDetailsPaginering
+     */
+    public static function getLeveringDetailsPaginering(int $productId, int $offset, int $limit): array
+    {
+        return DB::select('CALL sp_GetLeveringDetailsPaginering(?, ?, ?)', [$productId, $offset, $limit]);
+    }
+
+    /**
+     * Stored Procedure: sp_GetLeveringDetailsCount
+     */
+    public static function getLeveringDetailsCount(int $productId): int
+    {
+        return (int) (DB::select('CALL sp_GetLeveringDetailsCount(?)', [$productId])[0]->Totaal ?? 0);
+    }
+
     public static function getProductLeveringDetails(int $leverancierId, int $productId): ?object
     {
         return DB::select('CALL sp_GetProductLeveringDetails(?, ?)', [$leverancierId, $productId])[0] ?? null;

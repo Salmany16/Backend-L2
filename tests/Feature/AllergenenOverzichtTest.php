@@ -27,6 +27,10 @@ class AllergenenOverzichtTest extends TestCase
         $response->assertOk();
         $response->assertSee('Overzicht Allergenen');
         $response->assertSee(route('allergenen.index'));
+        $this->assertSame(
+            3,
+            substr_count((string) $response->getContent(), 'href="'.route('allergenen.index').'"')
+        );
     }
 
     public function test_overview_lists_allergen_products_alphabetically_with_four_per_page(): void

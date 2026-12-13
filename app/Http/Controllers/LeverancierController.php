@@ -13,27 +13,41 @@ class LeverancierController extends Controller
     /**
      * BE-opdracht 02: Overzicht leveranciers gesorteerd op aantal verschillende producten DESC.
      */
-    public function index()
+    public function index(Request $request)
     {
+        $leveranciers = Leverancier::getOverzichtPagina(
+            $this->paginationOffset($request),
+            self::RECORDS_PER_PAGE
+        );
+
         return view('leverancier.index', [
-            'leveranciers' => Leverancier::getOverzicht(),
+            'leveranciers' => $this->paginateStoredProcedureResults(
+                $leveranciers,
+                Leverancier::getCount(),
+                $request
+            ),
         ]);
     }
 
     /**
      * BE-opdracht 02: Geleverde producten per leverancier.
      */
-    public function showProducten(int $leverancierId)
+    public function showProducten(Request $request, int $leverancierId)
     {
         $leverancier = Leverancier::getById($leverancierId);
         abort_if(! $leverancier, 404);
 
-        $producten = Leverancier::getGeleverdeProducten($leverancierId);
+        $producten = Leverancier::getGeleverdeProductenPaginering(
+            $leverancierId,
+            $this->paginationOffset($request),
+            self::RECORDS_PER_PAGE
+        );
+        $totaalProducten = Leverancier::getGeleverdeProductenCount($leverancierId);
 
         return view('leverancier.producten', [
             'leverancier' => $leverancier,
-            'producten' => $producten,
-            'heeftProducten' => count($producten) > 0,
+            'producten' => $this->paginateStoredProcedureResults($producten, $totaalProducten, $request),
+            'heeftProducten' => $totaalProducten > 0,
         ]);
     }
 
@@ -83,10 +97,19 @@ class LeverancierController extends Controller
     /**
      * BE-opdracht 03 - Wireframe-02: Overzicht van alle leveranciers.
      */
-    public function indexWijzigen()
+    public function indexWijzigen(Request $request)
     {
+        $leveranciers = Leverancier::getOverzichtPaginering(
+            $this->paginationOffset($request),
+            self::RECORDS_PER_PAGE
+        );
+
         return view('leverancier.wijzigen-overzicht', [
-            'leveranciers' => Leverancier::getOverzicht(),
+            'leveranciers' => $this->paginateStoredProcedureResults(
+                $leveranciers,
+                Leverancier::getCount(),
+                $request
+            ),
         ]);
     }
 

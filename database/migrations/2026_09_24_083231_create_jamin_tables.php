@@ -19,8 +19,8 @@ return new class extends Migration
             $table->string('Stad', 100);
             $table->boolean('IsActief')->default(true);
             $table->string('Opmerking', 250)->nullable();
-            $table->dateTime('DatumAangemaakt')->useCurrent();
-            $table->dateTime('DatumGewijzigd')->useCurrent();
+            $table->dateTime('DatumAangemaakt', precision: 6)->useCurrent();
+            $table->dateTime('DatumGewijzigd', precision: 6)->useCurrent();
         });
 
         Schema::create('Product', function (Blueprint $table) {
@@ -29,8 +29,8 @@ return new class extends Migration
             $table->string('Barcode', 20);
             $table->boolean('IsActief')->default(true);
             $table->string('Opmerking', 250)->nullable();
-            $table->dateTime('DatumAangemaakt')->useCurrent();
-            $table->dateTime('DatumGewijzigd')->useCurrent();
+            $table->dateTime('DatumAangemaakt', precision: 6)->useCurrent();
+            $table->dateTime('DatumGewijzigd', precision: 6)->useCurrent();
         });
 
         Schema::create('Leverancier', function (Blueprint $table) {
@@ -40,10 +40,11 @@ return new class extends Migration
             $table->string('ContactPersoon', 100);
             $table->string('LeverancierNummer', 20);
             $table->string('Mobiel', 20);
+            $table->unique('Mobiel', 'leverancier_mobiel_unique');
             $table->boolean('IsActief')->default(true);
             $table->string('Opmerking', 250)->nullable();
-            $table->dateTime('DatumAangemaakt')->useCurrent();
-            $table->dateTime('DatumGewijzigd')->useCurrent();
+            $table->dateTime('DatumAangemaakt', precision: 6)->useCurrent();
+            $table->dateTime('DatumGewijzigd', precision: 6)->useCurrent();
 
             $table->foreign('ContactId')->references('Id')->on('Contact')->onDelete('set null')->onUpdate('cascade');
         });
@@ -54,8 +55,8 @@ return new class extends Migration
             $table->string('Omschrijving', 255);
             $table->boolean('IsActief')->default(true);
             $table->string('Opmerking', 250)->nullable();
-            $table->dateTime('DatumAangemaakt')->useCurrent();
-            $table->dateTime('DatumGewijzigd')->useCurrent();
+            $table->dateTime('DatumAangemaakt', precision: 6)->useCurrent();
+            $table->dateTime('DatumGewijzigd', precision: 6)->useCurrent();
         });
 
         Schema::create('Magazijn', function (Blueprint $table) {
@@ -65,8 +66,8 @@ return new class extends Migration
             $table->integer('AantalAanwezig')->nullable();
             $table->boolean('IsActief')->default(true);
             $table->string('Opmerking', 250)->nullable();
-            $table->dateTime('DatumAangemaakt')->useCurrent();
-            $table->dateTime('DatumGewijzigd')->useCurrent();
+            $table->dateTime('DatumAangemaakt', precision: 6)->useCurrent();
+            $table->dateTime('DatumGewijzigd', precision: 6)->useCurrent();
 
             $table->foreign('ProductId')->references('Id')->on('Product')->onDelete('cascade')->onUpdate('cascade');
         });
@@ -77,8 +78,8 @@ return new class extends Migration
             $table->unsignedInteger('AllergeenId');
             $table->boolean('IsActief')->default(true);
             $table->string('Opmerking', 250)->nullable();
-            $table->dateTime('DatumAangemaakt')->useCurrent();
-            $table->dateTime('DatumGewijzigd')->useCurrent();
+            $table->dateTime('DatumAangemaakt', precision: 6)->useCurrent();
+            $table->dateTime('DatumGewijzigd', precision: 6)->useCurrent();
 
             $table->foreign('ProductId')->references('Id')->on('Product')->onDelete('cascade')->onUpdate('cascade');
             $table->foreign('AllergeenId')->references('Id')->on('Allergeen')->onDelete('cascade')->onUpdate('cascade');
@@ -93,8 +94,8 @@ return new class extends Migration
             $table->date('DatumEerstVolgendeLevering')->nullable();
             $table->boolean('IsActief')->default(true);
             $table->string('Opmerking', 250)->nullable();
-            $table->dateTime('DatumAangemaakt')->useCurrent();
-            $table->dateTime('DatumGewijzigd')->useCurrent();
+            $table->dateTime('DatumAangemaakt', precision: 6)->useCurrent();
+            $table->dateTime('DatumGewijzigd', precision: 6)->useCurrent();
 
             $table->foreign('LeverancierId')->references('Id')->on('Leverancier')->onDelete('cascade')->onUpdate('cascade');
             $table->foreign('ProductId')->references('Id')->on('Product')->onDelete('cascade')->onUpdate('cascade');
